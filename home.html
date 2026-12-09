@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="anim">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -184,6 +184,45 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
 .foot a.mail{font-size:inherit;font-weight:500;color:#E3A48F;text-decoration:underline;text-underline-offset:3px}
 .copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:64px;padding-top:28px;border-top:1px solid var(--text);font-size:14px;color:#CDBFA9}
 
+/* ===== animations ===== */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes spinIn{from{opacity:0;transform:scale(.85) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+/* hero entrance */
+.anim .hero-text > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.anim .hero-text > *:nth-child(2){animation-delay:.12s}
+.anim .hero-text > *:nth-child(3){animation-delay:.24s}
+.anim .hero-text > *:nth-child(4){animation-delay:.36s}
+.anim .hero-art .arch{animation:spinIn 1.1s cubic-bezier(.2,.7,.2,1) .2s both}
+.anim .hero-art .arch.badge img{animation:floaty 6s ease-in-out 1.4s infinite}
+.anim .hero-art .count{animation:rise .9s cubic-bezier(.2,.7,.2,1) .55s both}
+.anim #days.bump{display:inline-block;animation:pop .6s ease}
+/* scroll reveal */
+.anim .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.anim .reveal.in{opacity:1;transform:none}
+/* hover */
+.btn,.ig,.card,.svc,.member,.tl-item,.cal li{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease}
+.btn:hover,.ig:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(34,28,23,.18)}
+.btn:active,.ig:active{transform:translateY(0) scale(.98)}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(34,28,23,.10)}
+.svc:hover{transform:translateY(-6px);background:rgba(0,0,0,.26)}
+.svc svg{transition:transform .4s ease}
+.svc:hover svg{transform:rotate(-8deg) scale(1.12)}
+.member:hover strong{color:var(--accent)}
+.member strong{transition:color .25s ease}
+.tl-item:not(.tl-final):hover{transform:translateX(6px)}
+nav a:not(.ig){background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s ease,color .25s ease;padding-bottom:2px}
+nav a:not(.ig):hover{background-size:100% 2px}
+.tl-item.next .tl-tag{background:linear-gradient(90deg,var(--accent) 0%,#C25A43 50%,var(--accent) 100%);background-size:200% 100%;animation:shine 2.4s linear infinite}
+.credit{display:flex;justify-content:center;margin-top:28px;font-size:14px;color:#CDBFA9;letter-spacing:.06em}
+.credit b{color:var(--ground);font-weight:700;margin-left:6px}
+@media (prefers-reduced-motion:reduce){
+  .anim *,.anim *::before,.anim *::after{animation:none!important;transition:none!important}
+  .anim .reveal{opacity:1;transform:none}
+}
+
 /* responsive */
 @media (max-width:1180px){
   .menu-btn{display:block}
@@ -232,7 +271,6 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
         <li><a href="#services">服務項目</a></li>
         <li><a href="#team">幹部介紹</a></li>
         <li><a href="#faq">常見問題</a></li>
-        <li><a href="booking.html">學士照查詢</a></li>
         <li><a href="fee.html">會費・學碩士服查詢</a></li>
         <li><a class="ig" href="https://www.instagram.com/cyutgsa/" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
@@ -275,7 +313,6 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
         <dl class="facts">
           <dt>拍攝</dt><dd>R1115</dd>
           <dt>休息室</dt><dd>R1111</dd>
-          <dt>查詢</dt><dd><a href="booking.html">到「學士照查詢」輸入姓名，看你的拍攝時段</a></dd>
         </dl>
         <details class="more">
           <summary>注意事項</summary>
@@ -339,7 +376,6 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
       <li class="tl-more"><div class="tl-date"><b>1 月起</b></div><div class="tl-body"><h3>後續活動規劃中</h3><p>新的活動確定後會公告在 <a href="https://www.instagram.com/cyutgsa/" target="_blank" rel="noopener">IG @cyutgsa</a>，也會更新在這裡。</p></div></li>
       <li class="tl-item tl-final" data-start="2027-06-04" data-end="2027-06-07"><div class="tl-date"><b>2027<br>6/4–7</b><small>（五）–（一）</small></div><div class="tl-body"><h3>畢業典禮</h3><p>[各學院場次・時間・地點]</p><span class="tl-tag"></span></div></li>
     </ol>
-    <p class="tl-note"><a href="booking.html">個人學士照預約已截止，點這裡查詢你的拍攝時段 →</a></p>
     <div class="cal">
       <div class="cal-head">
         <h3>學校行事曆：畢業生要注意的日期</h3>
@@ -378,8 +414,8 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
     <div class="sec-head"><span class="kicker">TEAM</span><h2 class="h2">第 32 屆 幹部介紹</h2></div>
     <ul class="team team-lead" aria-label="會長團">
       <li class="member lead"><b>會長</b><strong>龔郁亭</strong></li>
-      <li class="member lead"><b>副會長</b><strong>石明煒</strong></li>
-      <li class="member lead"><b>副會長</b><strong>陳穎豐</strong></li>
+      <li class="member lead"><b>活動副會長</b><strong>石明煒</strong></li>
+      <li class="member lead"><b>行政副會長</b><strong>陳穎豐</strong></li>
     </ul>
     <ul class="team team-depts" aria-label="各部門">
       <li class="member dept"><b>攝影</b><strong>楊承翰</strong><strong>蔡金杰</strong></li>
@@ -391,6 +427,7 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
       <li class="member dept"><b>公關</b><strong>徐沄妘</strong><strong>黃郁婷</strong></li>
       <li class="member dept"><b>活動</b><strong>郭泓祺</strong><strong>羅予喬</strong></li>
       <li class="member dept"><b>資訊</b><strong>姜佳欣</strong><strong>李蕎恩</strong></li>
+      <li class="member dept"><b>執行秘書</b><strong>許祐華</strong></li>
     </ul>
   </section>
 
@@ -419,6 +456,7 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
     <dl><dt>聯絡信箱</dt><dd><a class="mail" href="mailto:cyutgsa@gmail.com">cyutgsa@gmail.com</a></dd><dt>學校地址</dt><dd>台中市霧峰區吉峰東路 168 號</dd></dl>
   </div>
   <div class="copy"><span>© 朝陽科技大學畢業班學生聯誼會</span><span>Chaoyang University of Technology</span></div>
+  <p class="credit">網站製作｜執行秘書<b>許祐華</b></p>
 </footer>
 
 <script>
@@ -443,6 +481,26 @@ footer{background:var(--ink);color:var(--ground);padding:96px var(--pad) 48px}
       else if (st <= today) { li.classList.add("now"); tag.textContent = "進行中"; nextMarked = true; }
       else if (!nextMarked) { li.classList.add("next"); tag.textContent = "下一場"; nextMarked = true; }
     });
+  })();
+
+  // ===== 捲動時淡入動畫 =====
+  (function () {
+    const sel = [".sec-head", ".row-head", "#news .card", "#timeline > li", ".cal", ".svc", ".team .member", "#faq .qa details", ".foot > *"];
+    const items = [];
+    sel.forEach(q => document.querySelectorAll(q).forEach((el, i) => {
+      if (el.closest(".hero")) return;
+      el.classList.add("reveal");
+      el.style.setProperty("--d", Math.min(i % 6, 5) * 0.08 + "s");   // 同一排依序出現
+      items.push(el);
+    }));
+    if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("in")); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(el => io.observe(el));
+    // 倒數數字跳一下
+    const d = document.getElementById("days");
+    if (d) setTimeout(() => d.classList.add("bump"), 1200);
   })();
 
   // 手機版選單
